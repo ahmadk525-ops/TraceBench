@@ -1,0 +1,6 @@
+{
+  "name": "TraceBench",
+  "description": "Electronic circuit schematic editor, resistor calculator, component database, power dissipation estimator, and RS-274X Gerber exporter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
