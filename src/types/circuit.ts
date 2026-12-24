@@ -1,4 +1,4 @@
-export type WorkspaceTab = 'schematic' | 'calculator' | 'database' | 'thermal';
+export type WorkspaceTab = 'schematic' | 'calculator' | 'database' | 'thermal' | 'guide';
 
 export type ComponentCategory =
   | 'Passive'

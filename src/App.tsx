@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Download, Moon, Sun } from 'lucide-react';
 import { ComponentDatabase } from './components/ComponentDatabase';
 import { CustomComponentModal } from './components/CustomComponentModal';
+import { DocumentationInfographic } from './components/DocumentationInfographic';
 import { GenerateCircuitModal, GeneratedCircuitPayload } from './components/GenerateCircuitModal';
 import { GerberExportModal } from './components/GerberExportModal';
 import { PowerDissipationEstimator } from './components/PowerDissipationEstimator';
@@ -452,9 +453,9 @@ export default function App() {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      {/* Top Bar Contract: Zone 1 Brand — Zone 2 4 Nav Links — Zone 3 Primary Action */}
-      <header className="h-14 shrink-0 px-6 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-8">
+    <div className="h-screen w-screen flex flex-col overflow-hidden print:h-auto print:w-auto print:overflow-visible bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      {/* Top Bar Contract: Zone 1 Brand — Zone 2 5 Nav Links — Zone 3 Primary Action */}
+      <header className="no-print h-14 shrink-0 px-6 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Wordmark */}
         <a
           href="#schematic"
@@ -467,7 +468,7 @@ export default function App() {
           TraceBench
         </a>
 
-        {/* Zone 2: 4 Concise Nav Links */}
+        {/* Zone 2: 5 Concise Nav Links */}
         <nav className="flex items-center gap-6 text-sm font-medium overflow-x-auto">
           {(
             [
@@ -475,6 +476,7 @@ export default function App() {
               ['calculator', 'Resistor Lab'],
               ['database', 'Components'],
               ['thermal', 'Power & Thermal'],
+              ['guide', 'User Guide'],
             ] as const
           ).map(([id, label]) => {
             const active = activeTab === id;
@@ -516,7 +518,7 @@ export default function App() {
       </header>
 
       {/* Main Workspace View */}
-      <main className="flex-1 flex flex-col min-h-0 overflow-hidden">
+      <main className="flex-1 flex flex-col min-h-0 overflow-hidden print:overflow-visible">
         {activeTab === 'schematic' && (
           <SchematicCanvas
             components={components}
@@ -591,6 +593,13 @@ export default function App() {
             onGoToSchematic={() => setActiveTab('schematic')}
           />
         )}
+
+        {activeTab === 'guide' && (
+          <DocumentationInfographic
+            allSpecs={allSpecs}
+            onGoToSchematic={() => setActiveTab('schematic')}
+          />
+        )}
       </main>
 
       {/* Gerber RS-274X Export Modal */}
@@ -644,7 +653,7 @@ export default function App() {
 
       {/* Subtle Transient Action Toast */}
       {toastMsg && (
-        <div className="fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium shadow-md">
+        <div className="no-print fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium shadow-md">
           {toastMsg}
         </div>
       )}
